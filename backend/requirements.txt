@@ -1,0 +1,12 @@
+fastapi==0.115.*
+uvicorn[standard]==0.32.*
+sqlalchemy==2.0.*
+psycopg[binary]==3.2.*
+pgvector==0.3.*
+pydantic-settings==2.6.*
+email-validator==2.2.*
+pyjwt==2.10.*
+bcrypt==4.2.*
+pypdf==5.1.*
+python-multipart==0.0.*
+google-genai>=1.0

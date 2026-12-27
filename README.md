@@ -147,3 +147,14 @@ The test database must exist and allow `CREATE EXTENSION vector`.
 - Alembic migrations
 - Re-ranking retrieved passages with a cross-encoder
 - Durable task queue (Celery/RQ) for ingestion at scale
+
+## Deploy (free tiers)
+
+1. **Database — Neon:** create a project and copy its connection string. pgvector is
+   available; the app runs `CREATE EXTENSION vector` on startup.
+2. **API — Render:** New → Blueprint → select this repo (uses `render.yaml`). Set `DATABASE_URL`
+   (Neon string), `GEMINI_API_KEY`, and `CORS_ORIGINS` (your Netlify URL).
+3. **Web — Netlify:** import this repo (uses `netlify.toml`) and set
+   `NEXT_PUBLIC_API_URL` to the Render URL.
+
+Render's free plan sleeps when idle, so the first request after a pause can take ~50 seconds.
